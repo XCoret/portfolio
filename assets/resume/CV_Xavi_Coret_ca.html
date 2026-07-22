@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xavi Coret Mayoral - CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #283D3B;
+    --paper: #ffffff;
+    --panel: #F0F5F2;
+    --accent: #008833;
+    --accent-deep: #00612A;
+    --accent-tint: #E1F2E6;
+    --muted: #5B6B67;
+    --line: #DCE6E1;
+  }
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; }
+  body{
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .sheet{
+
+    margin: 0px auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* HEADER */
+  header{
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 32px 44px 24px 44px;
+    background: #fff;
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  header img{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  header h1{
+    margin: 0 0 4px 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: var(--ink);
+  }
+  header .role{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent-deep);
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+  header .meta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  header .meta a{ color: var(--ink); text-decoration: none; }
+  header .meta a:hover{ text-decoration: underline; }
+  header .meta span.dim{ color: var(--line); }
+
+  /* BODY GRID */
+  .grid{
+    display: grid;
+    grid-template-columns: 190px 1fr;
+  }
+  .row{
+    display: contents;
+  }
+  .label{
+    padding: 26px 20px 26px 44px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+  .label .tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-deep);
+    text-transform: lowercase;
+    letter-spacing: 0.3px;
+  }
+  .label .name{
+    display:block;
+    margin-top: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .content{
+    padding: 26px 44px 26px 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .grid > .row:last-child .label,
+  .grid > .row:last-child .content{
+    border-bottom: none;
+  }
+
+  .content .intro-title{
+    display:block;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .content p{ margin: 0 0 10px 0; color: var(--ink); }
+  .content p:last-child{ margin-bottom: 0; }
+
+  /* SKILLS AS TAGS */
+  .skill-block{ margin-bottom: 14px; }
+  .skill-block:last-child{ margin-bottom: 0; }
+  .skill-block .st{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-deep);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:7px; }
+  .tags span{
+    background: var(--accent-tint);
+    color: var(--accent-deep);
+    padding: 4px 11px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  /* JOBS / STUDIES */
+  .job, .study{ margin-bottom: 16px; padding-left: 16px; border-left: 2px solid var(--line); position: relative; }
+  .job:last-child, .study:last-child{ margin-bottom: 0; }
+  .job::before, .study::before{
+    content:'';
+    position:absolute;
+    left:-5px; top:4px;
+    width:8px; height:8px;
+    border-radius:50%;
+    background: var(--accent);
+  }
+  .job strong, .study strong{
+    display:block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .job .date, .study .place{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    display:block;
+    margin-top: 3px;
+  }
+
+  /* LANGUAGES */
+  .langs{ display:flex; gap: 40px; }
+  .lang b{ display:block; font-size: 14px; margin-bottom: 3px; }
+  .lang span{ font-size: 13px; color: var(--muted); }
+
+  /* ACHIEVEMENTS */
+  ul.ach{ margin:0; padding:0; list-style:none; }
+  ul.ach li{
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  ul.ach li:last-child{ margin-bottom:0; }
+  ul.ach li::before{
+    content:'▸';
+    position:absolute;
+    left:0; top:0;
+    color: var(--accent);
+    font-weight:700;
+  }
+
+  @media (max-width: 640px){
+    .grid{ grid-template-columns: 1fr; }
+    .label{ border-right:none; padding: 18px 20px 8px 20px; }
+    .content{ padding: 8px 20px 22px 20px; }
+    header{ flex-direction: column; text-align:center; padding: 30px 24px; }
+    header .meta{ justify-content:center; }
+    .sheet{ margin: 0; border:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header>
+    <img src="../images/profile.png" alt="Xavi Coret Mayoral">
+    <div>
+      <h1>Xavi Coret Mayoral</h1>
+      <div class="role">Enginyer Informàtic · Màster en IA</div>
+      <div class="meta">
+        <span>Sabadell, Barcelona</span>
+        
+        <span class="dim">·</span>
+        <a href="mailto:xavicoretmayoral@gmail.com">xavicoretmayoral@gmail.com</a>
+        <span class="dim">·</span>
+        <a href="https://xcoret.github.io/portfolio" target="_blank">xcoret.github.io/portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <div class="row">
+      <div class="label"><span class="name">Sobre mi</span></div>
+      <div class="content">
+        <span class="intro-title">Enginyer Informàtic amb Màster en IA, especialitzat en DevOps i integració de sistemes.</span>
+        <p>Actualment treballo diàriament amb APIs, automatitzant processos i integrant sistemes dins d'un
+        entorn DevOps. Combino aquesta base amb un fort interès en la Intel·ligència Artificial,
+        l'Aprenentatge Automàtic (ML) i la Visió per Computador, així com en el desenvolupament de
+        videojocs per a plataformes web i mòbils.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="name">Aptituds</span></div>
+      <div class="content">
+        <div class="skill-block">
+          <span class="st">Devops &amp; integracions</span>
+          <div class="tags">
+            <span>Python</span><span>APIs REST</span><span>Swagger / OpenAPI</span>
+            <span>Docker</span><span>Postman</span>
+            <span>Automatització de processos</span><span>Git</span><span>Google Cloud Platform</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <span class="st">Avançat</span>
+          <div class="tags">
+            <span>OpenCV</span><span>C#</span><span>Java</span><span>HTML</span>
+            <span>CSS</span><span>JavaScript</span><span>SQL</span><span>PostgreSQL</span>
+            <span>VB.Net</span><span>Business Central</span><span>MS Office Suite</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <span class="st">Bàsic</span>
+          <div class="tags">
+            <span>C</span><span>C++</span><span>PHP</span><span>JQuery</span><span>PLSQL</span>
+            <span>MongoDB</span><span>OpenGL</span><span>Java Android</span><span>Angular</span>
+            <span>GDScript</span><span>PhaserJS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="name">Experiència</span></div>
+      <div class="content">
+        <div class="job">
+          <strong>Senior DevOps Engineer - Integrations</strong>
+          Autocristal Ralarsa (part of Cary Group)
+          <span class="date">Gener 2026 – Actualitat</span>
+        </div>
+        <div class="job">
+          <strong>Programador · Desenvolupador de Software</strong>
+          Autocristal Ralarsa (part of Cary Group)
+          <span class="date">Desembre 2023 – Desembre 2025</span>
+        </div>
+        <div class="job">
+          <strong>Big Data Specialist · Frontline TSR - Big Data, Google Cloud Platform</strong>
+          Webhelp
+          <span class="date">Octubre 2022 – Desembre 2023</span>
+        </div>
+        <div class="job">
+          <strong>Systems Consultant · Source code Reviewer</strong>
+          BMM Testlabs
+          <span class="date">Febrer 2021 – Octubre 2022</span>
+        </div>
+        <div class="job">
+          <strong>Desenvolupador Web · Pràctiques</strong>
+          OpenLazarus
+          <span class="date">Octubre 2014 – Març 2015</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="name">Educació</span></div>
+      <div class="content">
+        <div class="study">
+          <strong>Màster Universitari en Intel·ligència Artificial</strong>
+          <span class="place">Universitat Internacional de La Rioja (UNIR), Logroño, La Rioja</span>
+        </div>
+        <div class="study">
+          <strong>Grau en Enginyeria Informàtica, menció en Computació</strong>
+          <span class="place">Universitat Autònoma de Barcelona (UAB), Bellaterra, Cerdanyola del Vallès</span>
+        </div>
+        <div class="study">
+          <strong>CFGS Desenvolupament d'aplicacions multiplataforma (DAM)</strong>
+          <span class="place">IES Sabadell, Sabadell, Barcelona</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="name">Idiomes</span></div>
+      <div class="content">
+        <div class="langs">
+          <div class="lang"><b>Català</b><span>Natiu</span></div>
+          <div class="lang"><b>Espanyol</b><span>Natiu</span></div>
+          <div class="lang"><b>Anglès</b><span>Mitjà — ús diari en l'entorn de treball</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="name">Assoliments</span></div>
+      <div class="content">
+        <ul class="ach">
+          <li>Paper clau en la integració del sistema de gestió de magatzems de Ralarsa amb Business Central.</li>
+          <li>Paper clau en la implementació del sistema de planificació d'inventaris de Ralarsa.</li>
+          <li>Desenvolupament de diverses automatitzacions per a la gestió de fitxers i la navegació per
+          carpetes, juntament amb eines per a l'extracció de signatures digitals, la comparació d'arxius
+          i la generació automàtica d'informes.</li>
+          <li>Certificació d'Associate Cloud Engineer (ACE) de Google Cloud.</li>          
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+                                                           

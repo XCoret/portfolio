@@ -84,6 +84,24 @@ button.active {
   color: var(--accent);
   border-color: var(--accent) !important;
 }
+
+.pdfDownload {
+  display: inline-block;
+  margin: 5px 5px 15px 5px;
+  border: solid 3px var(--accent);
+  background-color: var(--accent);
+  color: var(--background);
+  font-size: 100%;
+  padding: 5px 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pdfDownload:hover {
+  background-color: var(--background);
+  color: var(--accent);
+  border-color: var(--background);
+}
 /***********************************************************************************************/
 /*NavBar*/
 #header {
@@ -290,14 +308,15 @@ i#github {
 
 #pdf {
   width: 100%;
-  height: 1440px;
+  height: auto;
+  border: none;
+  display: block;
 }
 /***********************************************************************************************/
 /* Responsive */
 @media only screen and (max-width: 900px) {
     #pdf {
     width: 100%;
-    height: 500px;
   }
 }
 @media only screen and (max-width: 800px) {
@@ -307,7 +326,6 @@ i#github {
 
   #pdf {
     width: 100%;
-    height: 800px;
   }
 
   section {
@@ -331,7 +349,6 @@ i#github {
 @media only screen and (max-width: 500px) {
     #pdf {
     width: 100%;
-    height: 500px;
   }
   
 }
