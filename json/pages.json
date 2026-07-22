@@ -111,7 +111,7 @@
                                     "cover": "signature_comparer.png",
                                     "icon": "python.png",
                                     "alt": "Python",
-                                    "link": "#"
+                                    "link": "https://github.com/XCoret/Automations/tree/master/SignatureComparer"
                                 },
                                 {
                                     "title": "Markdown Editor",
