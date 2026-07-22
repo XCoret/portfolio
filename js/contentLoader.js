@@ -149,10 +149,41 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                         let title = document.createElement('p');
                         title.innerHTML = subsection.description;
+
+                        // Download PDF button
+                        if (subsection.pdf) {
+                            let downloadBtn = document.createElement('a');
+                            downloadBtn.className = "pdfDownload";
+                            downloadBtn.href = "assets/resume/" + subsection.pdf;
+                            downloadBtn.setAttribute('download', subsection.pdf);
+                            downloadBtn.innerHTML = '<i class="fa-solid fa-download"></i> Download PDF';
+                            resumeDiv.appendChild(downloadBtn);
+                        }
+
                         let iframe = document.createElement('iframe');
                         iframe.src = "assets/resume/" + subsection.downloadable;
                         iframe.title = subsection.title;
                         iframe.id = "pdf"
+                        iframe.scrolling = "no";
+                        iframe.onload = function () {
+                            try {
+                                let doc = this.contentWindow.document;
+                                let resize = () => {
+                                    this.style.height = doc.documentElement.scrollHeight + "px";
+                                };
+                                // Expose the resize function so changeTabs() can call it
+                                // once this iframe is actually visible (display:none
+                                // iframes report scrollHeight 0, which would otherwise
+                                // collapse the tab permanently).
+                                this.resizeToContent = resize;
+                                resize();
+                                // Recalculate if fonts/images load after the initial paint
+                                setTimeout(resize, 300);
+                                window.addEventListener('resize', resize);
+                            } catch (e) {
+                                // Cross-origin content (or load failure): keep default height
+                            }
+                        };
 
                         resumeDiv.appendChild(title);
                         resumeDiv.appendChild(iframe);
@@ -218,9 +249,15 @@ function changeTabs(event,language) {
     for(i=0;i<tabLinks.length;i++){
         tabLinks[i].className = tabLinks[i].className.replace(" active","");
     }
-    document.getElementById(language).style.display = "block";
+    let activeTab = document.getElementById(language);
+    activeTab.style.display = "block";
     event.currentTarget.className += " active";
 
-    
+    // The iframe's height was computed while hidden (scrollHeight 0),
+    // so recalculate now that it's actually visible.
+    let ifr = activeTab.querySelector("iframe");
+    if (ifr && typeof ifr.resizeToContent === "function") {
+        ifr.resizeToContent();
+    }
 }
 
